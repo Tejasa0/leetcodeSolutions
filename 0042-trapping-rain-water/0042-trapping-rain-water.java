@@ -6,14 +6,14 @@ class Solution {
         int rightMax = height[n - 1];
         int l = 0;
         int r = n - 1;
-        while (l <= r) {
+        while (l < r) {
+            leftMax = Math.max(leftMax, height[l]);
+            rightMax = Math.max(rightMax, height[r]);
             if (height[l] < height[r]) {
-                leftMax = Math.max(leftMax, height[l]);
-                ans += leftMax - height[l];
+                ans += Math.max(0, Math.min(leftMax, rightMax) - height[l]);
                 l++;
             } else {
-                rightMax = Math.max(rightMax, height[r]);
-                ans += rightMax - height[r];
+                ans += Math.max(0, Math.min(leftMax, rightMax) - height[r]);
                 r--;
             }
         }
