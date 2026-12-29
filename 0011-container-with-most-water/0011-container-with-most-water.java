@@ -1,14 +1,15 @@
 class Solution {
     public int maxArea(int[] height) {
-        int i = 0;
-        int j = height.length - 1;
-        int area = Integer.MIN_VALUE;
-        while (i < j) {
-            if (height[i] < height[j])
-                area = Math.max(area, (j - i) * (height[i++]));
+        int l = 0;
+        int r = height.length - 1;
+        int ans = 0;
+        while (l < r) {
+            ans = Math.max(ans, (r - l) * Math.min(height[l], height[r]));
+            if (height[l] < height[r])
+                l++;
             else
-                area = Math.max(area, (j - i) * (height[j--]));
+                r--;
         }
-        return area;
+        return ans;
     }
 }
