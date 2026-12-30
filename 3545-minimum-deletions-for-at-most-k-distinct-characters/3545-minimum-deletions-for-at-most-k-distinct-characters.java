@@ -1,14 +1,14 @@
 class Solution {
     public int minDeletion(String s, int k) {
-        int arr[] = new int[26];
-        for (char c : s.toCharArray()) {
-            arr[c - 'a']++;
+        int[] cnt = new int[26];
+        for (int i = 0; i < s.length(); i++) {
+            cnt[s.charAt(i) - 'a']++;
         }
-        Arrays.sort(arr);
-        int ans = 0;
+        Arrays.sort(cnt);
+        int sum = 0;
         for (int i = 0; i < 26 - k; i++) {
-            ans += arr[i];
+            sum += cnt[i];
         }
-        return ans;
+        return sum;
     }
 }
